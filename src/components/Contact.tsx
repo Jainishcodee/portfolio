@@ -27,7 +27,7 @@ export function Contact() {
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <Button href={`mailto:${profile.email}`}>Say hello</Button>
               <Button href={profile.resumeUrl} variant="outline" external>
-                Résumé
+                Resume
               </Button>
             </div>
 

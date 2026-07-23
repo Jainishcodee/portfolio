@@ -114,7 +114,7 @@ export function Nav() {
                 transition={{ delay: 0.35, duration: 0.4 }}
                 className="mt-8 self-start rounded-pill border border-ink px-6 py-3 font-semibold"
               >
-                Download résumé →
+                Resume →
               </motion.a>
             </nav>
           </motion.div>
