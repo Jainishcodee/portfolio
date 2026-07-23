@@ -1,0 +1,103 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Design tokens — palette and shapes sampled from the reference site.
+   Change the values here and the whole site follows.
+------------------------------------------------------------------ */
+@theme {
+  --font-sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Core neutrals */
+  --color-cream: #f4f2ea;
+  --color-cream-2: #fbfaf4;
+  --color-ink: #262626;
+  --color-ink-60: #6b6a64;
+  --color-ink-40: #9b9a93;
+
+  /* Blocking / accent colours */
+  --color-lime: #e4ed82;
+  --color-peri: #7385e9;
+  --color-blue: #4570f6;
+  --color-pink: #eea2f2;
+
+  /* Pill + card radii */
+  --radius-pill: 300px;
+  --radius-card: 28px;
+  --radius-block: 40px;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Big headline type — heavy grotesk, tight tracking. */
+  .display {
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+  }
+
+  /* Section headline, slightly looser than .display */
+  .headline {
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+}
+
+/* Marquee used by the tech ticker */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+.marquee-host:hover .animate-marquee {
+  animation-play-state: paused;
+}
