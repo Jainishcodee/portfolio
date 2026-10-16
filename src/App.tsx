@@ -8,7 +8,7 @@ import { Work } from './components/Work'
 
 export default function App() {
   return (
-    <div className="min-h-screen overflow-x-clip">
+    <div className="grain min-h-screen overflow-x-clip">
       <Nav />
       <main>
         <Hero />

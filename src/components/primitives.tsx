@@ -1,6 +1,8 @@
 import { motion, useInView, useReducedMotion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { useEffect, useRef, useState } from 'react'
+import { categoryColor } from '../data/site'
+import type { Project } from '../data/site'
 
 /* ------------------------------------------------------------------ */
 /* Reveal — fades + lifts content into view once                       */
@@ -52,9 +54,9 @@ export function Reveal({
 type Tone = 'cream' | 'lime' | 'ink'
 
 const TONE: Record<Tone, string> = {
-  cream: 'bg-cream text-ink',
-  lime: 'bg-lime text-ink',
-  ink: 'bg-ink text-cream',
+  cream: 'bg-surface text-content',
+  lime: 'tone-lime',
+  ink: 'tone-panel',
 }
 
 export function Section({
@@ -91,12 +93,12 @@ export function Badge({
   return (
     <span
       className={`inline-flex items-center gap-2 rounded-pill border px-4 py-1.5 text-sm font-medium ${
-        tone === 'cream' ? 'border-cream/40 text-cream' : 'border-ink/35 text-ink'
+        tone === 'cream' ? 'border-on-panel/40 text-on-panel' : 'border-content/35 text-content'
       } ${className}`}
     >
       <span
         aria-hidden
-        className={`size-1.5 rounded-full ${tone === 'cream' ? 'bg-cream' : 'bg-ink'}`}
+        className={`size-1.5 rounded-full ${tone === 'cream' ? 'bg-on-panel' : 'bg-peri'}`}
       />
       {children}
     </span>
@@ -136,7 +138,7 @@ export function Heading({
           {intro && (
             <p
               className={`mt-5 max-w-2xl text-lg leading-relaxed ${
-                tone === 'cream' ? 'text-cream/70' : 'text-ink/70'
+                tone === 'cream' ? 'text-on-panel/70' : 'text-content/70'
               }`}
             >
               {intro}
@@ -167,9 +169,9 @@ export function Button({
   external?: boolean
 }) {
   const styles = {
-    solid: 'bg-ink text-cream border-ink hover:bg-transparent hover:text-ink',
-    outline: 'border-ink text-ink hover:bg-ink hover:text-cream',
-    cream: 'bg-cream text-ink border-cream hover:bg-transparent hover:text-cream',
+    solid: 'bg-content text-surface border-content hover:bg-transparent hover:text-content',
+    outline: 'border-content text-content hover:bg-content hover:text-surface',
+    cream: 'bg-on-panel text-panel border-on-panel hover:bg-transparent hover:text-on-panel',
   }[variant]
 
   return (
@@ -197,7 +199,7 @@ export function Tag({ children, tone = 'ink' }: { children: ReactNode; tone?: 'i
   return (
     <span
       className={`rounded-pill border px-3 py-1 text-[13px] font-medium ${
-        tone === 'cream' ? 'border-cream/30 text-cream/85' : 'border-ink/25 text-ink/75'
+        tone === 'cream' ? 'border-on-panel/30 text-on-panel/85' : 'border-content/25 text-content/75'
       }`}
     >
       {children}
@@ -215,6 +217,7 @@ export function Card({
   className = '',
   as = 'div',
   href,
+  padded = true,
 }: {
   children: ReactNode
   /** Tailwind bg class for the offset layer, e.g. "bg-lime". */
@@ -222,12 +225,14 @@ export function Card({
   className?: string
   as?: 'div' | 'a'
   href?: string
+  /** Default inner padding; pass false when the child manages its own. */
+  padded?: boolean
 }) {
   const inner = (
     <div
-      className={`relative h-full rounded-card border border-ink bg-cream-2 p-7 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:p-9 ${
-        offset ? 'group-hover:-translate-x-1 group-hover:-translate-y-1' : ''
-      } ${className}`}
+      className={`card-surface theme-tween relative h-full overflow-hidden rounded-card transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        padded ? 'p-7 md:p-9' : ''
+      } ${offset ? 'group-hover:-translate-x-1 group-hover:-translate-y-1' : ''} ${className}`}
     >
       {children}
     </div>
@@ -238,7 +243,7 @@ export function Card({
       {offset && (
         <span
           aria-hidden
-          className={`absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-card border border-ink transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2.5 group-hover:translate-y-2.5 ${offset}`}
+          className={`absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-card border border-frame transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2.5 group-hover:translate-y-2.5 ${offset}`}
         />
       )}
       {inner}
@@ -253,6 +258,80 @@ export function Card({
     )
   }
   return body
+}
+
+/* ------------------------------------------------------------------ */
+/* ProjectThumb — real screenshot, or a branded placeholder            */
+/* ------------------------------------------------------------------ */
+
+/** Tint (soft) + accent (solid) per category, for the placeholder. */
+const THUMB_TINT: Record<string, string> = {
+  Website: 'from-peri/25',
+  'Mobile App': 'from-lime/40',
+  'AI Related': 'from-pink/30',
+  Web: 'from-peri/25',
+  Mobile: 'from-lime/40',
+  'AI / Data': 'from-pink/30',
+  Desktop: 'from-blue/25',
+}
+
+export function ProjectThumb({ project }: { project: Project }) {
+  // Start in placeholder mode when no path is set; if a real image is present
+  // but fails to load (not added yet), fall back to the placeholder too.
+  const [failed, setFailed] = useState(false)
+  const showImage = Boolean(project.image) && !failed
+
+  return (
+    <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface">
+      {showImage ? (
+        <img
+          src={project.image}
+          alt={`${project.title} screenshot`}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="size-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+        />
+      ) : (
+        <Placeholder project={project} />
+      )}
+    </div>
+  )
+}
+
+/** Branded fallback: category-tinted panel inside a faux window frame. */
+function Placeholder({ project }: { project: Project }) {
+  const isMobile = project.category === 'Mobile'
+  return (
+    <div
+      className={`grid size-full place-items-center bg-linear-to-br ${THUMB_TINT[project.category]} to-transparent`}
+    >
+      {/* Faux browser / phone chrome behind the title */}
+      <div
+        className={`relative flex flex-col overflow-hidden border border-content/20 bg-surface-2/80 shadow-sm backdrop-blur-sm ${
+          isMobile ? 'h-[78%] w-[46%] rounded-[1.6rem]' : 'h-[74%] w-[82%] rounded-xl'
+        }`}
+      >
+        <div className="flex items-center gap-1.5 border-b border-content/12 px-3 py-2">
+          <span className="size-2 rounded-full bg-content/25" />
+          <span className="size-2 rounded-full bg-content/25" />
+          <span className="size-2 rounded-full bg-content/25" />
+        </div>
+        <div className="flex flex-1 flex-col items-center justify-center gap-2 px-4 text-center">
+          <span className="headline text-2xl text-content md:text-3xl">{project.title}</span>
+          <span className="text-[11px] font-semibold tracking-wide text-content/45 uppercase">
+            {project.stack.slice(0, 3).join(' · ')}
+          </span>
+        </div>
+      </div>
+
+      <span className="absolute right-3 bottom-3 rounded-pill border border-content/20 bg-surface/70 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-content/50 uppercase">
+        Preview coming soon
+      </span>
+
+      {/* Reference the accent so the map isn't tree-shaken away in dev. */}
+      <span className={`hidden ${categoryColor[project.category]}`} />
+    </div>
+  )
 }
 
 /* ------------------------------------------------------------------ */
@@ -306,6 +385,32 @@ export function ExternalIcon({ className = 'size-4' }: { className?: string }) {
       className={className}
     >
       <path d="M7 17 17 7M9 7h8v8" />
+    </svg>
+  )
+}
+
+export function SunIcon({ className = 'size-4' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className={className}
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4" />
+    </svg>
+  )
+}
+
+export function MoonIcon({ className = 'size-4' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
     </svg>
   )
 }

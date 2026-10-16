@@ -6,20 +6,92 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#F4F2EA" />
 
+    <!-- Apply the saved theme before first paint so there's no flash. -->
+    <script>
+      ;(function () {
+        try {
+          var k = 'jainish-portfolio-theme'
+          var t = localStorage.getItem(k)
+          if (t !== 'light' && t !== 'dark')
+            t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          if (t === 'dark') document.documentElement.classList.add('dark')
+          document.documentElement.style.colorScheme = t
+        } catch (e) {}
+      })()
+    </script>
+
     <title>Jainish Shah — Software Engineer</title>
     <meta
       name="description"
       content="Jainish Shah — Computer Science undergraduate and software engineer building production Flutter apps, full-stack web platforms, and applied AI tooling."
     />
     <meta name="author" content="Jainish Shah" />
+    <meta
+      name="keywords"
+      content="Jainish Shah, software engineer, Flutter developer, full-stack developer, React, Next.js, Python, portfolio, Gujarat, India"
+    />
 
+    <!-- Canonical URL. Update this if your Cloudflare project name differs. -->
+    <link rel="canonical" href="https://jainish-shah.pages.dev/" />
+
+    <!-- Open Graph (LinkedIn, Facebook, WhatsApp, Slack) -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jainish-shah.pages.dev/" />
+    <meta property="og:site_name" content="Jainish Shah" />
     <meta property="og:title" content="Jainish Shah — Software Engineer" />
     <meta
       property="og:description"
       content="Flutter, React and Python. Production mobile modules, full-stack platforms, and applied AI tooling."
     />
+    <meta property="og:image" content="https://jainish-shah.pages.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Jainish Shah — Software Engineer" />
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jainish Shah — Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Flutter, React and Python. Production mobile modules, full-stack platforms, and applied AI tooling."
+    />
+    <meta name="twitter:image" content="https://jainish-shah.pages.dev/og.png" />
+
+    <!-- Structured data: helps Google show a rich result for your name. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jainish Shah",
+        "url": "https://jainish-shah.pages.dev/",
+        "image": "https://jainish-shah.pages.dev/og.png",
+        "jobTitle": "Software Engineer",
+        "email": "mailto:jainishshah796@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Surendranagar",
+          "addressRegion": "Gujarat",
+          "addressCountry": "India"
+        },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Charusat University" },
+          { "@type": "CollegeOrUniversity", "name": "C. U. Shah Polytechnic" }
+        ],
+        "knowsAbout": [
+          "Flutter",
+          "Dart",
+          "React",
+          "Next.js",
+          "TypeScript",
+          "Python",
+          "Machine Learning"
+        ],
+        "sameAs": [
+          "https://github.com/Jainishcodee",
+          "https://linkedin.com/in/jainish-shah-0b7aa2243"
+        ]
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { marqueeWords, profile, socials, stats } from '../data/site'
+import { marqueeWords, profile, socials } from '../data/site'
 import { Button, GithubIcon, LinkedinIcon, MailIcon } from './primitives'
 
 const ICONS = {
@@ -18,12 +18,24 @@ export function Hero() {
   const words = [...marqueeWords, ...marqueeWords]
 
   return (
-    <div id="top">
-      <div className="px-5 pt-32 pb-16 sm:px-8 md:pt-44 md:pb-24">
+    <div id="top" className="relative overflow-hidden">
+      {/* Ambient accent glows — restrained in light, luminous in dark. */}
+      <span
+        aria-hidden
+        className="glow -top-32 -left-24 size-[36rem] bg-peri/45 md:size-[46rem]"
+        style={{ background: 'var(--glow-a)' }}
+      />
+      <span
+        aria-hidden
+        className="glow top-10 right-[-10rem] size-[30rem] md:size-[40rem]"
+        style={{ background: 'var(--glow-b)' }}
+      />
+
+      <div className="relative z-10 px-5 pt-32 pb-16 sm:px-8 md:pt-44 md:pb-24">
         <div className="mx-auto max-w-[1240px]">
           {profile.available && (
             <motion.div {...rise(0)}>
-              <span className="inline-flex items-center gap-2.5 rounded-pill border border-ink/25 bg-cream-2 px-4 py-2 text-[13px] font-semibold tracking-wide uppercase">
+              <span className="inline-flex items-center gap-2.5 rounded-pill border border-content/20 bg-surface-2/70 px-4 py-2 text-[13px] font-semibold tracking-wide uppercase backdrop-blur-sm">
                 <span className="relative flex size-2">
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-peri opacity-70" />
                   <span className="relative inline-flex size-2 rounded-full bg-peri" />
@@ -42,7 +54,7 @@ export function Hero() {
 
           <motion.p
             {...rise(0.16)}
-            className="mt-7 max-w-3xl text-xl leading-[1.45] text-ink/75 md:text-2xl"
+            className="mt-7 max-w-3xl text-xl leading-[1.45] text-content/75 md:text-2xl"
           >
             {profile.heroStatement}
           </motion.p>
@@ -61,7 +73,7 @@ export function Hero() {
                     rel="noreferrer"
                     aria-label={s.label}
                     title={s.handle}
-                    className="grid size-12 place-items-center rounded-pill border border-ink/25 transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-cream"
+                    className="grid size-12 place-items-center rounded-pill border border-content/25 transition-colors duration-300 hover:border-content hover:bg-content hover:text-surface"
                   >
                     {Icon ? <Icon /> : s.label}
                   </a>
@@ -70,7 +82,10 @@ export function Hero() {
             </div>
           </motion.div>
 
-          <motion.p {...rise(0.32)} className="mt-9 flex items-center gap-2 text-[15px] text-ink/60">
+          <motion.p
+            {...rise(0.32)}
+            className="mt-9 flex items-center gap-2 text-[15px] text-content/60"
+          >
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -87,20 +102,8 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Dark stats band */}
-      <div className="bg-ink px-5 text-cream sm:px-8">
-        <dl className="mx-auto grid max-w-[1240px] grid-cols-2 gap-y-8 py-12 md:grid-cols-4 md:py-14">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <dt className="display text-5xl md:text-6xl">{s.value}</dt>
-              <dd className="mt-2 text-sm text-cream/60">{s.label}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-
       {/* Tech ticker */}
-      <div className="marquee-host overflow-hidden border-b border-ink/15 bg-lime py-3.5">
+      <div className="marquee-host relative z-10 overflow-hidden bg-lime py-3.5 text-ink">
         <div className="animate-marquee flex w-max gap-7 whitespace-nowrap">
           {words.map((w, i) => (
             <span key={i} className="flex items-center gap-7 text-sm font-semibold">

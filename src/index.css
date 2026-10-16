@@ -1,26 +1,24 @@
 @import 'tailwindcss';
 
+/* Class-based dark mode: `.dark` on <html> flips the theme. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ------------------------------------------------------------------
-   Design tokens — palette and shapes sampled from the reference site.
-   Change the values here and the whole site follows.
+   Raw palette + shape tokens.  These never change between themes —
+   the accents are meant to pop on both cream and charcoal.
 ------------------------------------------------------------------ */
 @theme {
   --font-sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
 
-  /* Core neutrals */
   --color-cream: #f4f2ea;
   --color-cream-2: #fbfaf4;
   --color-ink: #262626;
-  --color-ink-60: #6b6a64;
-  --color-ink-40: #9b9a93;
 
-  /* Blocking / accent colours */
   --color-lime: #e4ed82;
   --color-peri: #7385e9;
   --color-blue: #4570f6;
   --color-pink: #eea2f2;
 
-  /* Pill + card radii */
   --radius-pill: 300px;
   --radius-card: 28px;
   --radius-block: 40px;
@@ -28,6 +26,61 @@
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* ------------------------------------------------------------------
+   Semantic, theme-aware tokens.
+   surface / surface-2 / content flip between light and dark.
+   panel / on-panel stay dark in BOTH themes (the "dark band" look).
+   frame is the crisp card outline — solid in light, whisper-thin in dark.
+------------------------------------------------------------------ */
+:root {
+  --surface: #f4f2ea;
+  --surface-2: #fbfaf4;
+  --content: #262626;
+  --frame: #262626;
+
+  --panel: #1c1b18;
+  --on-panel: #f4f2ea;
+
+  /* Ambient accent glows (hero, sections) — barely there in light. */
+  --glow-a: color-mix(in oklab, var(--color-peri) 22%, transparent);
+  --glow-b: color-mix(in oklab, var(--color-lime) 28%, transparent);
+  --glow-strength: 0.5;
+
+  /* Card elevation */
+  --card-shadow: 0 1px 2px rgba(38, 35, 25, 0.04), 0 12px 32px -18px rgba(38, 35, 25, 0.22);
+  --card-hi: transparent;
+}
+
+.dark {
+  --surface: #0d0c0b;
+  --surface-2: #1a1815;
+  --content: #f1eee5;
+  --frame: color-mix(in oklab, #f1eee5 16%, transparent);
+
+  --panel: #080807;
+  --on-panel: #f1eee5;
+
+  --glow-a: color-mix(in oklab, var(--color-peri) 45%, transparent);
+  --glow-b: color-mix(in oklab, var(--color-lime) 40%, transparent);
+  --glow-strength: 1;
+
+  --card-shadow:
+    0 1px 0 color-mix(in oklab, #ffffff 6%, transparent) inset,
+    0 20px 48px -24px rgba(0, 0, 0, 0.8);
+  --card-hi: color-mix(in oklab, #ffffff 5%, transparent);
+}
+
+/* Expose the semantic tokens as Tailwind colour utilities. */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-content: var(--content);
+  --color-frame: var(--frame);
+  --color-panel: var(--panel);
+  --color-on-panel: var(--on-panel);
+}
+
+/* ------------------------------------------------------------------ */
 @layer base {
   * {
     -webkit-font-smoothing: antialiased;
@@ -37,24 +90,60 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 7rem;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
-    background-color: var(--color-cream);
-    color: var(--color-ink);
+    background-color: var(--surface);
+    color: var(--content);
     font-family: var(--font-sans);
     letter-spacing: -0.02em;
+    transition:
+      background-color 0.55s var(--ease-out-quint),
+      color 0.55s var(--ease-out-quint);
+  }
+
+  /* Surfaces that should ease between themes rather than snap. */
+  section,
+  header,
+  footer,
+  .theme-tween {
+    transition:
+      background-color 0.55s var(--ease-out-quint),
+      border-color 0.55s var(--ease-out-quint),
+      color 0.55s var(--ease-out-quint);
   }
 
   ::selection {
     background: var(--color-lime);
-    color: var(--color-ink);
+    color: #262626;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--color-peri);
     outline-offset: 3px;
     border-radius: 4px;
+  }
+
+  /* Slim, on-theme scrollbar. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--content) 30%, transparent) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--content) 24%, transparent);
+    border-radius: 300px;
+    border: 3px solid var(--surface);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--content) 40%, transparent);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -70,23 +159,78 @@
   }
 }
 
+/* ------------------------------------------------------------------ */
 @layer components {
-  /* Big headline type — heavy grotesk, tight tracking. */
   .display {
     font-weight: 700;
     letter-spacing: -0.04em;
     line-height: 0.98;
   }
 
-  /* Section headline, slightly looser than .display */
   .headline {
     font-weight: 700;
     letter-spacing: -0.035em;
     line-height: 1.04;
   }
+
+  /* Premium card: crisp frame in light, glassy elevation in dark. */
+  .card-surface {
+    background-color: var(--surface-2);
+    border: 1px solid var(--frame);
+    box-shadow: var(--card-shadow);
+  }
+  .dark .card-surface {
+    background-image: linear-gradient(180deg, var(--card-hi), transparent 40%);
+  }
+
+  /* Lime feature block — solid in light, a glowing dark panel in dark. */
+  .tone-lime {
+    background-color: var(--color-lime);
+    color: #262626;
+  }
+  .dark .tone-lime {
+    background-color: var(--surface-2);
+    background-image: radial-gradient(
+      120% 90% at 50% -10%,
+      color-mix(in oklab, var(--color-lime) 16%, transparent),
+      transparent 55%
+    );
+    color: var(--content);
+    border-top: 1px solid var(--frame);
+  }
+
+  /* Dark band (stats, skills, footer) — dark in both themes. */
+  .tone-panel {
+    background-color: var(--panel);
+    color: var(--on-panel);
+  }
+
+  /* Faint film-grain overlay for a printed-paper / premium screen feel. */
+  .grain::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .dark .grain::after {
+    opacity: 0.05;
+  }
+
+  /* Ambient glow blob used behind the hero. */
+  .glow {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(70px);
+    opacity: var(--glow-strength);
+    pointer-events: none;
+    z-index: 0;
+  }
 }
 
-/* Marquee used by the tech ticker */
+/* Tech-ticker marquee */
 @keyframes marquee {
   from {
     transform: translateX(0);
