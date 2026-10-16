@@ -6,7 +6,6 @@ import {
   type Project,
   type ProjectCategory,
 } from '../data/site'
-import { MacFinderDialog } from './MacFinderDialog'
 import { MacFolderCard } from './MacFolderCard'
 import {
   Card,
@@ -18,7 +17,6 @@ import {
   Section,
   Tag,
 } from './primitives'
-import { Laptop, Maximize2, Sparkles } from 'lucide-react'
 
 /** Link priority: a live demo beats source, which beats nothing. */
 function primaryLink(p: Project) {
@@ -89,49 +87,33 @@ function FeaturedCard({ project, wide }: { project: Project; wide?: boolean }) {
 /* ------------------------------------------------------------------ */
 
 export function Projects() {
-  const [activeCategory, setActiveCategory] = useState<ProjectCategory | 'All' | 'Featured'>(
-    'Website',
-  )
-  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory | 'All'>('Website')
 
-  // Top featured projects for showcase below the Finder
-  const topFeatured = useMemo(() => projects.filter((p) => p.featured), [])
+  // Filter projects by active category
+  const filteredProjects = useMemo(() => {
+    if (activeCategory === 'All') return projects
+    return projects.filter((p) => p.category === activeCategory)
+  }, [activeCategory])
 
-  const handleSelectFolder = (cat: ProjectCategory) => {
-    setActiveCategory(cat)
-  }
-
-  const handleOpenModal = (cat: ProjectCategory) => {
-    setActiveCategory(cat)
-    setIsModalOpen(true)
-  }
+  const currentFolder = projectFolders.find((f) => f.id === activeCategory)
 
   return (
     <Section id="projects" className="border-t border-content/10">
-      {/* Section Header */}
+      {/* Clean default Section Header */}
       <Heading
-        badge="macOS Finder · Portfolio"
-        title="Projects & Repositories"
-        intro="My work categorized into engineering folders. Hover or touch any directory to inspect files in the macOS MacBook file browser below, or tap to open the native upload dialog sheet."
+        badge="Projects"
+        title="Featured work"
+        intro="Selected projects organized into domain folders. Hover or tap any folder to inspect and filter repository files."
         action={
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center gap-2 rounded-pill bg-[#007aff] px-6 py-3 font-semibold text-white shadow-md transition-colors hover:bg-[#0066d6] dark:bg-[#0a84ff]"
-            >
-              <Maximize2 className="size-4" />
-              Open macOS Upload Dialog
-            </button>
-            <a
-              href="https://github.com/Jainishcodee?tab=repositories"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex shrink-0 items-center gap-2 rounded-pill border border-content px-6 py-3 font-semibold transition-colors duration-300 hover:bg-content hover:text-surface"
-            >
-              <GithubIcon className="size-4" />
-              GitHub Profile
-            </a>
-          </div>
+          <a
+            href="https://github.com/Jainishcodee?tab=repositories"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex shrink-0 items-center gap-2 rounded-pill border border-content px-6 py-3 font-semibold transition-colors duration-300 hover:bg-content hover:text-surface"
+          >
+            <GithubIcon className="size-4" />
+            View GitHub
+          </a>
         }
       />
 
@@ -154,8 +136,7 @@ export function Projects() {
                 projects={folderProjects}
                 isActive={isCurrentActive}
                 accentColor={folder.accentColor}
-                onSelect={handleSelectFolder}
-                onOpenModal={handleOpenModal}
+                onSelect={(cat) => setActiveCategory(cat)}
               />
             </Reveal>
           )
@@ -163,82 +144,63 @@ export function Projects() {
       </div>
 
       {/* ------------------------------------------------------------------ */}
-      {/* Live macOS MacBook File Picker / Finder Window (Inline Experience) */}
+      {/* Filtered Project Cards Showcase                                    */}
       {/* ------------------------------------------------------------------ */}
-      <div className="mt-12 md:mt-16">
+      <div id="project-showcase" className="mt-16 md:mt-24">
         <Reveal>
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-1">
-            <div className="flex items-center gap-2">
-              <span className="grid size-7 place-items-center rounded-lg bg-content/10 text-content">
-                <Laptop className="size-4" />
-              </span>
-              <div>
-                <h4 className="text-sm font-bold text-content uppercase tracking-wider">
-                  MacBook File Chooser — {activeCategory}
-                </h4>
-                <p className="text-xs text-content/55">
-                  Browse files, click for Quick Look inspection, double-click or press &quot;Open&quot; to launch.
-                </p>
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-5 border-b border-content/15 pb-6">
+            <div>
+              <div className="flex items-center gap-2">
+                <span
+                  className="size-2 rounded-full"
+                  style={{ backgroundColor: currentFolder?.accentColor || '#7385e9' }}
+                />
+                <span className="text-sm font-semibold tracking-wide text-content/60">
+                  {activeCategory === 'All' ? 'All Repositories' : `${activeCategory} Folder`}
+                </span>
               </div>
+              <h3 className="headline mt-2 text-3xl md:text-5xl">
+                {activeCategory === 'All' ? 'All Projects' : currentFolder?.name}
+              </h3>
+              <p className="mt-2 text-base text-content/70">
+                {activeCategory === 'All'
+                  ? 'Showing all repositories across web, mobile, and artificial intelligence.'
+                  : currentFolder?.description}
+              </p>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-content/15 bg-surface-2 px-3 py-1 text-xs text-content/70">
-                <span className="size-2 rounded-full bg-[#28c840] animate-pulse" />
-                Live macOS Sheet
-              </span>
+            {/* Quick Filter Tabs */}
+            <div className="flex flex-wrap gap-2">
+              {projectFolders.map((f) => (
+                <button
+                  key={f.id}
+                  onClick={() => setActiveCategory(f.id)}
+                  className={`rounded-pill border px-4 py-2 text-sm font-semibold transition-colors duration-300 ${
+                    activeCategory === f.id
+                      ? 'border-content bg-content text-surface'
+                      : 'border-content/25 text-content/70 hover:border-content hover:text-content'
+                  }`}
+                >
+                  {f.name} ({projects.filter((p) => p.category === f.id).length})
+                </button>
+              ))}
               <button
-                onClick={() => setIsModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-content/25 px-3 py-1 text-xs font-semibold text-content hover:bg-content hover:text-surface transition-colors"
+                onClick={() => setActiveCategory('All')}
+                className={`rounded-pill border px-4 py-2 text-sm font-semibold transition-colors duration-300 ${
+                  activeCategory === 'All'
+                    ? 'border-content bg-content text-surface'
+                    : 'border-content/25 text-content/70 hover:border-content hover:text-content'
+                }`}
               >
-                <Maximize2 className="size-3" />
-                Pop out Dialog
+                All ({projects.length})
               </button>
             </div>
           </div>
-
-          {/* Embedded macOS Finder Window */}
-          <MacFinderDialog
-            allProjects={projects}
-            activeCategory={activeCategory}
-            onSelectCategory={(cat) => setActiveCategory(cat)}
-            isModal={false}
-          />
-        </Reveal>
-      </div>
-
-      {/* ------------------------------------------------------------------ */}
-      {/* Modal macOS File Upload Sheet (pops open when triggered)           */}
-      {/* ------------------------------------------------------------------ */}
-      <MacFinderDialog
-        allProjects={projects}
-        activeCategory={activeCategory}
-        onSelectCategory={(cat) => setActiveCategory(cat)}
-        isModal={true}
-        isOpen={isModalOpen}
-        onCloseModal={() => setIsModalOpen(false)}
-      />
-
-      {/* ------------------------------------------------------------------ */}
-      {/* Featured Project Showcase Cards                                    */}
-      {/* ------------------------------------------------------------------ */}
-      <div className="mt-20 md:mt-28">
-        <Reveal>
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-5 border-b border-content/15 pb-6">
-            <div>
-              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-peri">
-                <Sparkles className="size-4" /> Spotlight
-              </span>
-              <h3 className="headline mt-2 text-3xl md:text-5xl">Featured Highlights</h3>
-              <p className="mt-2 max-w-2xl text-base text-content/70">
-                Key production systems and AI tools with verified repository code and deployment architectures.
-              </p>
-            </div>
-          </div>
         </Reveal>
 
+        {/* Project Cards Grid */}
         <div className="grid gap-6 md:grid-cols-2">
-          {topFeatured.slice(0, 4).map((p, i) => (
+          {filteredProjects.map((p, i) => (
             <Reveal
               key={p.slug}
               delay={(i % 2) * 0.06}

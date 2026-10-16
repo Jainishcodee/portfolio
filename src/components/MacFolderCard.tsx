@@ -20,7 +20,6 @@ interface MacFolderCardProps {
   isActive: boolean
   accentColor: string
   onSelect: (category: ProjectCategory) => void
-  onOpenModal: (category: ProjectCategory) => void
 }
 
 const CATEGORY_ICONS: Record<ProjectCategory, typeof Globe> = {
@@ -76,7 +75,6 @@ export function MacFolderCard({
   isActive,
   accentColor,
   onSelect,
-  onOpenModal,
 }: MacFolderCardProps) {
   const [isHovered, setIsHovered] = useState(false)
   const IconComponent = CATEGORY_ICONS[category] || Folder
@@ -97,7 +95,6 @@ export function MacFolderCard({
       }}
       onClick={() => {
         onSelect(category)
-        onOpenModal(category)
       }}
       role="button"
       tabIndex={0}
@@ -105,7 +102,6 @@ export function MacFolderCard({
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault()
           onSelect(category)
-          onOpenModal(category)
         }
       }}
       className={`group relative flex flex-col justify-between overflow-hidden rounded-[26px] border p-6 text-left transition-all duration-500 cursor-pointer select-none md:p-7 ${
