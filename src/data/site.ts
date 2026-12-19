@@ -7,23 +7,16 @@ export const profile = {
   name: 'Jainish Shah',
   firstName: 'Jainish',
   role: 'Software Engineer',
-  tagline: 'I build things people actually ship.',
   location: 'Surendranagar, Gujarat, India',
   timezone: 'IST · UTC+5:30',
   email: 'jainishshah796@gmail.com',
   phone: '+91 94083 62739',
-  available: true,
-  availableLabel: 'Open to internships & new grad roles',
   resumeUrl: '/Jainish-Shah-Resume.pdf',
 
-  /** Hero sub-headline, under the name. */
-  heroStatement:
-    'Computer Science undergraduate and Flutter & full-stack developer building production mobile apps, web platforms and applied AI tooling.',
-
   intro: [
-    "I'm a Computer Science undergrad at Charusat University who spends most of his time shipping rather than theorising. Most recently I wrote Flutter for a living — production modules for a B2B sales platform used by real field teams.",
-    'Before that I spent a diploma and a lot of late nights on Python, computer vision and full-stack web. That mix is the point: I like being the person who can take an idea from a database schema to a screen someone taps.',
-    "I care about clean architecture, honest interfaces and code the next person can read. I'm still early, still learning fast, and I'd rather build the thing than talk about building the thing.",
+    'I’m Jainish Shah, a Computer Science student at Charusat University in Gujarat. At Ibamma, I built Flutter features that field sales teams use to record visits, take orders and check their targets.',
+    'My projects start with the work someone needs to do. For an event planner, that might mean showing a client how a venue will look and what the decorations will cost, all in the same conversation.',
+    'I work across interface design, mobile and web development, databases and applied AI. I’m also open to internships and graduate engineering roles.',
   ],
 }
 
@@ -38,9 +31,9 @@ export const socials = [
 ]
 
 export const nav = [
+  { label: 'Projects', href: '#projects' },
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
 ]
 
@@ -94,348 +87,265 @@ export const experience: Experience[] = [
 /* Projects                                                            */
 /* ------------------------------------------------------------------ */
 
-export type ProjectCategory = 'Website' | 'Mobile App' | 'AI Related'
-
 export type Project = {
-  slug: string
   title: string
+  category: 'Web' | 'Mobile' | 'AI & Data' | 'Tools'
   blurb: string
-  description: string
-  year: string
-  category: ProjectCategory | 'Web' | 'Mobile' | 'AI / Data' | 'Desktop'
+  description?: string
   stack: string[]
   repo?: string
   live?: string
-  featured?: boolean
-  fileExtension?: string
-  fileSize?: string
   image?: string
-  highlights: string[]
 }
-
-/** Offset-shadow colour behind each project card, keyed by category. */
-export const categoryColor: Record<string, string> = {
-  Website: 'bg-peri',
-  'Mobile App': 'bg-lime',
-  'AI Related': 'bg-pink',
-  Web: 'bg-peri',
-  Mobile: 'bg-lime',
-  'AI / Data': 'bg-pink',
-  Desktop: 'bg-blue',
-}
-
-export const projectFolders = [
-  {
-    id: 'Website' as const,
-    name: 'Website',
-    path: '~/Projects/Website',
-    badge: 'Web Platforms',
-    description: 'Interactive web applications, live sports arenas, SaaS dashboards, and modern full-stack platforms.',
-    color: 'peri',
-    accentColor: '#7385e9',
-  },
-  {
-    id: 'Mobile App' as const,
-    name: 'Mobile App',
-    path: '~/Projects/Mobile-App',
-    badge: 'Flutter & Native',
-    description: 'Production mobile applications built in Flutter, Riverpod state architecture, offline-first storage, and clean code.',
-    color: 'lime',
-    accentColor: '#a8c732',
-  },
-  {
-    id: 'AI Related' as const,
-    name: 'AI Related Projects',
-    path: '~/Projects/AI-Related',
-    badge: 'AI & Machine Learning',
-    description: 'Autonomous AI agent workflows, strict RAG engines, 3D computer vision reconstruction, and predictive ML systems.',
-    color: 'pink',
-    accentColor: '#eea2f2',
-  },
-]
 
 export const projects: Project[] = [
-  /* ------------------------------------------------------------------ */
-  /* Website Projects                                                   */
-  /* ------------------------------------------------------------------ */
   {
-    slug: 'olympia-2k26',
-    title: 'Olympia 2K26',
-    blurb: 'Interactive sports arena & live tournament scoring platform with real-time match tracking.',
+    title: 'VRcam',
+    category: 'Web',
+    blurb: 'Plan event décor in 3D and price the materials as you go.',
     description:
-      'A modern sports arena platform engineered for multi-sport tournaments, live match tracking, and interactive visual scoreboards. Built with React 19, TypeScript, Vite, and Tailwind CSS v4.',
-    year: '2026',
-    category: 'Website',
-    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS v4', 'Lucide', 'WebSockets'],
-    repo: 'https://github.com/Jainishcodee/Olympia-2k26',
-    fileExtension: '.app',
-    fileSize: '14.2 MB',
-    featured: true,
-    highlights: [
-      'Real-time match scoring and tournament bracket visualization for live arenas.',
-      'Interactive arena dashboard with live court schedule and match status management.',
-      'Clean TypeScript architecture with responsive Tailwind CSS v4 styling.',
-    ],
-  },
-  {
-    slug: 'quickcourt',
-    title: 'QuickCourt',
-    blurb: 'Sports facility booking platform with court reservation and match matchmaking.',
-    description:
-      'A full-stack sports platform that enables sports enthusiasts to book local badminton courts, turf grounds, and tennis facilities, while creating and joining pickup matches with split payments.',
-    year: '2025',
-    category: 'Website',
-    stack: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
-    repo: 'https://github.com/Jainishcodee/quickcourt',
-    fileExtension: '.app',
-    fileSize: '16.7 MB',
-    featured: true,
-    highlights: [
-      'Slot booking engine with automated conflict prevention and calendar sync.',
-      'Community match matchmaking with team formation and instant notifications.',
-      'Split billing module for hassle-free group court reservations.',
-    ],
-  },
-  {
-    slug: 'leads-pipeline',
-    title: 'Leads Pipeline',
-    blurb: 'Kanban lead management with drag-and-drop stage progression.',
-    description:
-      'A lead management dashboard where sales stages are columns and leads are cards you drag between them. Built as a study in modular TypeScript architecture and tested component design.',
-    year: '2025',
-    category: 'Website',
-    stack: ['React', 'TypeScript', 'Vite', 'Tailwind', 'shadcn/ui', 'React Query', 'Vitest'],
-    repo: 'https://github.com/Jainishcodee/Leads_pipeline',
-    fileExtension: '.tsx',
-    fileSize: '9.5 MB',
-    featured: true,
-    highlights: [
-      'Drag-and-drop lead progression across pipeline stages with live status tracking.',
-      'Modular TypeScript architecture with reusable shadcn/ui primitives.',
-      'Unit-tested with Vitest; charts and reporting via Recharts.',
-    ],
-  },
-  {
-    slug: 'gearguard',
-    title: 'GearGuard CMMS',
-    blurb: 'Enterprise maintenance management system connecting equipment, technicians, and work orders.',
-    description:
-      'A comprehensive maintenance management system allowing companies to track machinery, vehicle fleets, and computers, dispatch repair tickets to maintenance teams, and monitor resolution SLAs.',
-    year: '2025',
-    category: 'Website',
-    stack: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Prisma', 'PostgreSQL'],
-    repo: 'https://github.com/Jainishcodee/Gearguard',
-    fileExtension: '.ts',
-    fileSize: '12.3 MB',
-    featured: false,
-    highlights: [
-      'Triangular relational schema seamlessly connecting Equipment, Teams, and Work Requests.',
-      'Preventative maintenance routines with automated SLA warning triggers.',
-      'Detailed asset lifecycle auditing with downtime metrics and reporting.',
-    ],
-  },
-  {
-    slug: 'craftnest',
-    title: 'CraftNest',
-    blurb: 'Handmade goods marketplace with customer, vendor and admin roles.',
-    description:
-      'An online marketplace for artisanal products. Vendors list and manage their own catalog, customers browse and order, admins moderate — all on Supabase auth, database and storage.',
-    year: '2025',
-    category: 'Website',
-    stack: ['TypeScript', 'React', 'Supabase', 'PostgreSQL RLS', 'Tailwind'],
-    repo: 'https://github.com/Jainishcodee/CraftNest',
-    fileExtension: '.tsx',
-    fileSize: '11.8 MB',
-    featured: false,
-    highlights: [
-      'Three-role model (customer, vendor, admin) enforced by Postgres row-level policies.',
-      'Product catalog across categories with image storage on Supabase buckets.',
-      'Full auth, database and object storage handled through a single Supabase backend.',
-    ],
-  },
-
-  /* ------------------------------------------------------------------ */
-  /* Mobile App Projects                                                */
-  /* ------------------------------------------------------------------ */
-  {
-    slug: 'chakravyuh',
-    title: 'Chakravyuh',
-    blurb: 'Production Flutter app for running multi-phase team competitions.',
-    description:
-      'A competition management app with three distinct user roles and live score sync. Teams watch their standing update in real time, judges enter and verify scores, admins configure phases, games and advantages.',
-    year: '2026',
-    category: 'Mobile App',
-    stack: ['Flutter', 'Dart', 'Riverpod', 'Firebase Auth', 'Cloud Firestore', 'Material 3'],
-    repo: 'https://github.com/Jainishcodee/chakravyu-1.0',
-    fileExtension: '.app',
-    fileSize: '32.8 MB',
-    featured: true,
-    highlights: [
-      'Role-based auth — team, judge and admin — enforced through Firestore security rules.',
-      'Real-time score sync via Firestore so standings update the moment a judge submits.',
-      'Clean architecture: feature-based folders split into data, domain and presentation layers with a repository pattern.',
-      'Dark Material 3 theme with a saffron accent and a reusable component set.',
-    ],
-  },
-  {
-    slug: 'salesgaatha',
-    title: 'Salesgaatha Field Force',
-    blurb: 'Production B2B sales automation mobile app for field distribution teams.',
-    description:
-      'Production Flutter mobile platform built during Ibamma internship for distributors and outlet reps. Features catalog, cart, attendance check-in with GPS, and offline-first Hive storage.',
-    year: '2026',
-    category: 'Mobile App',
-    stack: ['Flutter', 'Dart', 'Riverpod', 'Dio + Retrofit', 'Hive', 'Google Maps'],
-    fileExtension: '.apk',
-    fileSize: '41.2 MB',
-    featured: true,
-    highlights: [
-      'Offline-first Hive caching for uninterrupted operation in remote field zones.',
-      'Geolocation-verified outlet check-ins and automated route tracking.',
-      'Token-refresh REST interceptors ensuring zero session interruptions.',
-    ],
-  },
-  {
-    slug: 'spotify-clone',
-    title: 'Spotify Mobile Clone',
-    blurb: 'Feature-rich audio streaming mobile app with modern UI and smooth transitions.',
-    description:
-      'A faithful Flutter recreation of Spotify featuring personalized home feeds, playlist discovery, interactive media playback controls, and sleek dark-mode aesthetics.',
-    year: '2025',
-    category: 'Mobile App',
-    stack: ['Flutter', 'Dart', 'Audio Player', 'State Management', 'Material Design'],
-    repo: 'https://github.com/Jainishcodee/Spotify-clone',
-    fileExtension: '.app',
-    fileSize: '24.5 MB',
-    featured: false,
-    highlights: [
-      'Custom audio playback controller with progress scrubbing and queue management.',
-      'Smooth interactive animations and Cupertino-style bottom navigation.',
-      'Dynamic playlist caching and high-fidelity Spotify-style UI recreation.',
-    ],
-  },
-  {
-    slug: 'sm-mall',
-    title: 'SM Mall',
-    blurb: 'E-commerce shopping mobile application with catalog filtering and responsive checkout.',
-    description:
-      'Mobile shopping experience crafted in Flutter with responsive product grids, category filtering, cart management, and seamless state transitions.',
-    year: '2026',
-    category: 'Mobile App',
-    stack: ['Flutter', 'Dart', 'Riverpod', 'REST API', 'Material 3'],
-    repo: 'https://github.com/Jainishcodee/sm_mall',
-    fileExtension: '.dart',
-    fileSize: '19.0 MB',
-    featured: false,
-    highlights: [
-      'Optimized product catalog with instant search and category filtering.',
-      'Persistent shopping cart and smooth Material 3 checkout workflow.',
-    ],
-  },
-
-  /* ------------------------------------------------------------------ */
-  /* AI Related Projects                                                */
-  /* ------------------------------------------------------------------ */
-  {
-    slug: 'pharos-ai',
-    title: 'Pharos — Drug Safety AI',
-    blurb: 'Pharmacovigilance signal detector over 20.7M FDA reports with an AI regulatory dossier analyst.',
-    description:
-      'Developed for the Bank of Baroda AI Hackathon. Analyzes 20.7 million real FDA adverse-event reports, audits ICH M4 CTD regulatory submissions, and features an autonomous AI agent ("IBM Bob") synthesizing evidence and drug-interaction alerts.',
-    year: '2026',
-    category: 'AI Related',
-    stack: ['Python', 'AI Agents', 'FastAPI', 'FDA FAERS', 'Pandas', 'Streamlit'],
-    repo: 'https://github.com/Jainishcodee/bob-ai-hackathon-Sudo-Salingers',
-    fileExtension: '.ai',
-    fileSize: '28.6 MB',
-    featured: true,
-    highlights: [
-      'Standard pharmacovigilance statistical algorithms over 20.7M+ real FDA FAERS records.',
-      'Automated ICH M4 CTD dossier audit for regulatory submission readiness.',
-      'Agentic LLM analyst synthesizing clinical evidence and drug interaction alerts.',
-    ],
-  },
-  {
-    slug: 'vrcam',
-    title: 'VRcam — AI Architectural 3D',
-    blurb: '3D venue reconstruction and automated decor visualizer with live bill-of-materials.',
-    description:
-      'Photograph an event venue on a phone, rough the space out in 3D, dress it with decorations (flowers, drapes, mandaps), and show clients the exact layout with real-time BOM pricing and quotations.',
-    year: '2026',
-    category: 'AI Related',
-    stack: ['TypeScript', 'Three.js', 'Computer Vision', '3D Meshing', 'Vite', 'Tailwind'],
+      'Turn venue photos into a 3D space, arrange decorations and show clients a walkthrough with an itemized quote.',
+    stack: ['Three.js', 'TypeScript', 'Computer vision'],
     repo: 'https://github.com/Jainishcodee/AI-Architectural-Reconstruction',
-    fileExtension: '.3d',
-    fileSize: '22.1 MB',
-    featured: true,
-    highlights: [
-      'Phone-photo to 3D spatial room and venue reconstruction pipeline.',
-      'Interactive 3D decor dressing with real-time bill-of-materials calculator.',
-      'Instant client presentation mode with dynamic lighting and camera views.',
-    ],
+    image: 'vrcam',
+    live: 'https://ai-architectural-reconstruction.pages.dev/',
   },
   {
-    slug: 'prepbot',
-    title: 'PrepBot — Strict RAG Chatbot',
-    blurb: 'Hallucination-free RAG assistant answering interview questions with source citations.',
+    title: 'Jain Temples Abroad',
+    category: 'Web',
+    blurb: 'Explore Jain temples around the world in Gujarati.',
     description:
-      'A specialized RAG chatbot over curated technical interview notes. Answers queries strictly using verified indexed markdown chunks with source citations, explicitly refusing to hallucinate.',
-    year: '2026',
-    category: 'AI Related',
-    stack: ['Python', 'FastAPI', 'Google Gemini Embeddings', 'Vector DB', 'RAG Pipeline'],
+      'A photo gallery and interactive map connect each temple to its city and history. Visitors can browse by location or step through the collection.',
+    stack: ['JavaScript', 'SVG', 'Gujarati'],
+    repo: 'https://github.com/Jainishcodee/foreign-temples',
+    image: 'temples',
+    live: 'https://foreign-temples.jainish.workers.dev/',
+  },
+  {
+    title: 'A Road’s Story',
+    category: 'Web',
+    blurb: 'An illustrated Gujarati story told in seven scenes.',
+    description:
+      'Scrolling takes readers along a road to the Uvvasaghara Parshwanath temple. Animated illustrations and Gujarati typography guide the story.',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    repo: 'https://github.com/Jainishcodee/Uvvasaghara-pasrhwa-nath',
+    image: 'story',
+    live: 'https://uvvasaghara-pasrhwa-nath.jainish.workers.dev/',
+  },
+  {
+    title: 'Olympia 2K26',
+    category: 'Web',
+    blurb: 'Follow tournament schedules and live sports scores.',
+    description:
+      'An arena dashboard brings fixtures, match status and results together so spectators can follow multiple sports during a tournament.',
+    stack: ['React', 'TypeScript', 'Firebase'],
+    repo: 'https://github.com/Jainishcodee/Olympia-2k26',
+    image: 'olympia-2k26',
+  },
+  {
+    title: 'Mocha Pipeline',
+    category: 'Web',
+    blurb: 'See which sales leads need a follow-up today.',
+    description:
+      'The dashboard groups leads, overdue tasks and team workload in one view. Sales managers can move from an overview to individual lead details.',
+    stack: ['React', 'TypeScript', 'Tailwind'],
+    repo: 'https://github.com/Jainishcodee/mocha-pipeline',
+    image: 'mocha',
+  },
+  {
+    title: 'Pharos',
+    category: 'AI & Data',
+    blurb: 'Investigate drug safety signals across 20.7 million FDA reports.',
+    description:
+      'Our team built a tool for reviewing adverse event patterns, examining supporting evidence and checking regulatory submissions for missing sections.',
+    stack: ['Python', 'FAERS', 'IBM Bob'],
+    repo: 'https://github.com/Jainishcodee/Pharos',
+    image: 'pharos-ai',
+  },
+  {
+    title: 'Chakravyuh',
+    category: 'Mobile',
+    blurb: 'Run multi-round team competitions from a phone.',
+    description:
+      'Organizers can manage teams and rounds across activities including treasure hunts and escape rooms. The artwork here comes from the app’s game covers.',
+    stack: ['Flutter', 'Dart'],
+    repo: 'https://github.com/Jainishcodee/chakravyu-1.0',
+    image: 'treasure-hunt',
+  },
+  {
+    title: 'IndiaKart',
+    category: 'AI & Data',
+    blurb: 'Track online orders, returns and revenue over two years.',
+    description:
+      'Compare monthly sales across years, investigate why orders are returned and see how often customer groups come back.',
+    stack: ['SQL', 'Analytics'],
+    repo: 'https://github.com/Jainishcodee/India-E-kart-analysis',
+    image: 'indiakart',
+  },
+  {
+    title: 'NexaTel',
+    category: 'AI & Data',
+    blurb: 'Find where a telecom provider loses customers.',
+    description:
+      'Explore customer churn by tenure, region and network quality, then compare how different customer groups respond to retention campaigns.',
+    stack: ['SQL', 'Analytics'],
+    repo: 'https://github.com/Jainishcodee/NexaTel-analysis',
+    image: 'nexatel',
+  },
+  {
+    title: 'QuickCourt',
+    category: 'Web',
+    blurb: 'Find sports facilities and reserve court time.',
+    stack: ['Next.js', 'PostgreSQL'],
+    repo: 'https://github.com/Jainishcodee/quickcourt',
+  },
+  {
+    title: 'Leads Pipeline',
+    category: 'Web',
+    blurb: 'Track potential customers through the sales process.',
+    stack: ['React', 'Firebase'],
+    repo: 'https://github.com/Jainishcodee/Leads_pipeline',
+  },
+  {
+    title: 'GearGuard',
+    category: 'Web',
+    blurb: 'Connect equipment records with maintenance requests and technicians.',
+    stack: ['TypeScript'],
+    repo: 'https://github.com/Jainishcodee/Gearguard',
+  },
+  {
+    title: 'CraftNest',
+    category: 'Web',
+    blurb: 'A handmade goods marketplace for shoppers and independent sellers.',
+    stack: ['React', 'Supabase'],
+    repo: 'https://github.com/Jainishcodee/CraftNest',
+  },
+  {
+    title: 'Vroomly',
+    category: 'Web',
+    blurb: 'Browse rental cars and manage reservations.',
+    stack: ['React', 'Supabase'],
+    repo: 'https://github.com/Jainishcodee/Vroomly_Car_Rental',
+  },
+  {
+    title: 'Paryushan Taskboard',
+    category: 'Web',
+    blurb: 'Organize preparation tasks for a community event.',
+    stack: ['React', 'Vite'],
+    repo: 'https://github.com/Jainishcodee/to-do-list',
+  },
+  {
+    title: 'SM Mall',
+    category: 'Mobile',
+    blurb: 'Browse products and manage a shopping cart on mobile.',
+    stack: ['Flutter'],
+    repo: 'https://github.com/Jainishcodee/sm_mall',
+  },
+  {
+    title: 'Spotify Mobile Clone',
+    category: 'Mobile',
+    blurb: 'A music app interface built in Flutter.',
+    stack: ['Flutter'],
+    repo: 'https://github.com/Jainishcodee/Spotify-clone',
+  },
+  {
+    title: 'Salesgaatha Field Force',
+    category: 'Mobile',
+    blurb: 'Production work at Ibamma covering outlet visits, orders and sales targets.',
+    stack: ['Flutter', 'Riverpod', 'Hive'],
+  },
+  {
+    title: 'Concall Pulse',
+    category: 'AI & Data',
+    blurb: 'Monitor earnings calls from companies listed on the NSE and BSE.',
+    stack: ['Python'],
+    repo: 'https://github.com/Jainishcodee/concall-pulse',
+  },
+  {
+    title: 'Government Scheme Assistant',
+    category: 'AI & Data',
+    blurb: 'Match eligibility criteria with government schemes.',
+    stack: ['Python', 'NLP'],
+    repo: 'https://github.com/Jainishcodee/Govscheme-Bot',
+  },
+  {
+    title: 'Meta Ads Performance',
+    category: 'AI & Data',
+    blurb: 'Compare advertising performance across Instagram and Facebook.',
+    stack: ['Power BI'],
+    repo: 'https://github.com/Jainishcodee/MetaAdsPerformanceAnalysisDashboard',
+  },
+  {
+    title: 'StreamFlix',
+    category: 'AI & Data',
+    blurb: 'Analyze streaming platform data from cleaning through reporting.',
+    stack: ['SQL', 'Power BI'],
+    repo: 'https://github.com/Jainishcodee/streamflixanalysis',
+  },
+  {
+    title: 'Job Board Analysis',
+    category: 'AI & Data',
+    blurb: 'Compare recruiting sources by the hires they generate.',
+    stack: ['Analytics'],
+    repo: 'https://github.com/Jainishcodee/Job-board-application--Analysis',
+  },
+  {
+    title: 'PrepBot',
+    category: 'AI & Data',
+    blurb: 'Ask questions about interview notes and see citations for the answers.',
+    stack: ['Python', 'RAG'],
     repo: 'https://github.com/Jainishcodee/prepbot',
-    fileExtension: '.py',
-    fileSize: '6.4 MB',
-    featured: false,
-    highlights: [
-      'Strict grounding refusing out-of-context answers with zero hallucination.',
-      'Direct source passage attribution and similarity confidence scoring.',
-      'Semantic retrieval pipeline powered by Gemini embeddings and FastAPI.',
-    ],
   },
   {
-    slug: 'face-attendance',
     title: 'Face Recognition Attendance',
-    blurb: 'Computer-vision attendance that removed manual roll calls entirely.',
-    description:
-      'An automated biometric attendance system built during SimpleMinds internship. Uses facial feature encoding and OpenCV matching to log timestamped records in real time.',
-    year: '2023',
-    category: 'AI Related',
-    stack: ['Python', 'OpenCV', 'NumPy', 'Pandas', 'Machine Learning'],
+    category: 'AI & Data',
+    blurb: 'Log attendance with camera-based face recognition.',
+    stack: ['Python', 'OpenCV'],
     repo: 'https://github.com/Jainishcodee/face-detection-attendance-system',
-    fileExtension: '.py',
-    fileSize: '15.0 MB',
-    featured: false,
-    highlights: [
-      'Face encoding and matching pipeline in OpenCV supporting multi-user registration and live recognition.',
-      'Attendance logs structured as timestamped Pandas DataFrames for reliable downstream reporting.',
-      'Image preprocessing and feature extraction tuned to hold accuracy under varied lighting.',
-    ],
   },
   {
-    slug: 'hospital-los',
-    title: 'Hospital Length of Stay Prediction',
-    blurb: 'Clinical machine learning model predicting patient hospitalization duration.',
-    description:
-      'Predictive clinical analytics model estimating inpatient length of stay from admission diagnostics, enabling healthcare administrators to optimize bed occupancy and resource allocation.',
-    year: '2026',
-    category: 'AI Related',
-    stack: ['Python', 'Jupyter Notebook', 'scikit-learn', 'XGBoost', 'Pandas', 'Seaborn'],
+    title: 'Hospital Stay Prediction',
+    category: 'AI & Data',
+    blurb: 'Estimate the length of a hospital stay using regression models.',
+    stack: ['Python', 'Machine learning'],
     repo: 'https://github.com/Jainishcodee/Hospital-length-of-stay-prediction',
-    fileExtension: '.ipynb',
-    fileSize: '8.2 MB',
-    featured: false,
-    highlights: [
-      'Feature engineering over patient vitals, comorbidities, and demographic indicators.',
-      'Comparative model evaluation across Random Forest, XGBoost, and LightGBM.',
-      'Exploratory data analysis with interpretable feature importance visualizations.',
-    ],
+  },
+  {
+    title: 'Energy Consumption Prediction',
+    category: 'AI & Data',
+    blurb: 'Forecast household appliance energy use.',
+    stack: ['Deep learning'],
+    repo: 'https://github.com/Jainishcodee/Energy-consumption-prediction',
+  },
+  {
+    title: 'Machine Learning Coursework',
+    category: 'AI & Data',
+    blurb: 'A collection of machine learning exercises.',
+    stack: ['Machine learning'],
+    repo: 'https://github.com/Jainishcodee/ML',
+  },
+  {
+    title: 'Clinic Report Manager',
+    category: 'Tools',
+    blurb: 'Create and manage diagnostic reports on a clinic computer.',
+    stack: ['Python', 'PySide6'],
+    repo: 'https://github.com/Jainishcodee/NAHAR_REPORTS',
+  },
+  {
+    title: 'Weather App',
+    category: 'Tools',
+    blurb: 'Check current conditions in a Java desktop app.',
+    stack: ['Java'],
+    repo: 'https://github.com/Jainishcodee/Weather-app',
+  },
+  {
+    title: 'CI/CD Practice',
+    category: 'Tools',
+    blurb: 'A small continuous integration and delivery exercise.',
+    stack: ['CI/CD'],
+    repo: 'https://github.com/Jainishcodee/simple-cicd-project',
   },
 ]
-
-/* ------------------------------------------------------------------ */
-/* Skills                                                              */
-/* ------------------------------------------------------------------ */
 
 export const skillGroups = [
   {
@@ -464,24 +374,6 @@ export const skillGroups = [
   },
 ]
 
-/** Words for the scrolling ticker. */
-export const marqueeWords = [
-  'Flutter',
-  'React',
-  'TypeScript',
-  'Python',
-  'Next.js',
-  'Riverpod',
-  'PostgreSQL',
-  'Firebase',
-  'OpenCV',
-  'Supabase',
-  'Prisma',
-  'Dart',
-  'Tailwind',
-  'Node.js',
-  'Pandas',
-]
 
 /* ------------------------------------------------------------------ */
 /* Education & certifications                                          */
@@ -504,9 +396,21 @@ export const education = [
 
 export const certifications = [
   { name: 'Deloitte Australia — Data Analytics Job Simulation', issuer: 'Forage', year: '2026' },
-  { name: 'AWS Academy Graduate — Cloud Developing', issuer: 'AWS Training & Certification', year: '2025' },
+  {
+    name: 'AWS Academy Graduate — Cloud Developing',
+    issuer: 'AWS Training & Certification',
+    year: '2025',
+  },
   { name: 'AWS Cloud Practitioner Essentials', issuer: 'Coursera · AWS', year: '2025' },
-  { name: 'Building RESTful APIs Using Node.js and Express', issuer: 'Coursera · NIIT', year: '2025' },
+  {
+    name: 'Building RESTful APIs Using Node.js and Express',
+    issuer: 'Coursera · NIIT',
+    year: '2025',
+  },
   { name: 'Deep Learning and Reinforcement Learning', issuer: 'Coursera · IBM', year: '2025' },
-  { name: 'Exploratory Data Analysis for Machine Learning', issuer: 'Coursera · IBM', year: '2025' },
+  {
+    name: 'Exploratory Data Analysis for Machine Learning',
+    issuer: 'Coursera · IBM',
+    year: '2025',
+  },
 ]

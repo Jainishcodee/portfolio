@@ -1,8 +1,6 @@
 import { motion, useInView, useReducedMotion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { useEffect, useRef, useState } from 'react'
-import { categoryColor } from '../data/site'
-import type { Project } from '../data/site'
 
 /* ------------------------------------------------------------------ */
 /* Reveal — fades + lifts content into view once                       */
@@ -258,80 +256,6 @@ export function Card({
     )
   }
   return body
-}
-
-/* ------------------------------------------------------------------ */
-/* ProjectThumb — real screenshot, or a branded placeholder            */
-/* ------------------------------------------------------------------ */
-
-/** Tint (soft) + accent (solid) per category, for the placeholder. */
-const THUMB_TINT: Record<string, string> = {
-  Website: 'from-peri/25',
-  'Mobile App': 'from-lime/40',
-  'AI Related': 'from-pink/30',
-  Web: 'from-peri/25',
-  Mobile: 'from-lime/40',
-  'AI / Data': 'from-pink/30',
-  Desktop: 'from-blue/25',
-}
-
-export function ProjectThumb({ project }: { project: Project }) {
-  // Start in placeholder mode when no path is set; if a real image is present
-  // but fails to load (not added yet), fall back to the placeholder too.
-  const [failed, setFailed] = useState(false)
-  const showImage = Boolean(project.image) && !failed
-
-  return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface">
-      {showImage ? (
-        <img
-          src={project.image}
-          alt={`${project.title} screenshot`}
-          loading="lazy"
-          onError={() => setFailed(true)}
-          className="size-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-        />
-      ) : (
-        <Placeholder project={project} />
-      )}
-    </div>
-  )
-}
-
-/** Branded fallback: category-tinted panel inside a faux window frame. */
-function Placeholder({ project }: { project: Project }) {
-  const isMobile = project.category === 'Mobile'
-  return (
-    <div
-      className={`grid size-full place-items-center bg-linear-to-br ${THUMB_TINT[project.category]} to-transparent`}
-    >
-      {/* Faux browser / phone chrome behind the title */}
-      <div
-        className={`relative flex flex-col overflow-hidden border border-content/20 bg-surface-2/80 shadow-sm backdrop-blur-sm ${
-          isMobile ? 'h-[78%] w-[46%] rounded-[1.6rem]' : 'h-[74%] w-[82%] rounded-xl'
-        }`}
-      >
-        <div className="flex items-center gap-1.5 border-b border-content/12 px-3 py-2">
-          <span className="size-2 rounded-full bg-content/25" />
-          <span className="size-2 rounded-full bg-content/25" />
-          <span className="size-2 rounded-full bg-content/25" />
-        </div>
-        <div className="flex flex-1 flex-col items-center justify-center gap-2 px-4 text-center">
-          <span className="headline text-2xl text-content md:text-3xl">{project.title}</span>
-          <span className="text-[11px] font-semibold tracking-wide text-content/45 uppercase">
-            {project.stack.slice(0, 3).join(' · ')}
-          </span>
-        </div>
-      </div>
-
-      <span className="absolute right-3 bottom-3 rounded-pill border border-content/20 bg-surface/70 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-content/50 uppercase">
-        Preview coming soon
-      </span>
-
-      {/* Reference the accent so the map isn't tree-shaken away in dev. */}
-      <span className={`hidden ${categoryColor[project.category]}`} />
-    </div>
-  )
 }
 
 /* ------------------------------------------------------------------ */

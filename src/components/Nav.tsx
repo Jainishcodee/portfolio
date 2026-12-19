@@ -1,20 +1,9 @@
+import { ArrowUpRight } from 'lucide-react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { useState } from 'react'
 import { nav, profile } from '../data/site'
 import { useTheme } from '../hooks/useTheme'
 import { MoonIcon, SunIcon } from './primitives'
-
-/** The four-colour bar pinned to the very top of the page. */
-export function TopStripe() {
-  return (
-    <div aria-hidden className="fixed inset-x-0 top-0 z-60 flex h-1.5">
-      <span className="flex-1 bg-blue" />
-      <span className="flex-[1.4] bg-lime" />
-      <span className="flex-[1.6] bg-peri" />
-      <span className="flex-1 bg-pink" />
-    </div>
-  )
-}
 
 function ThemeToggle() {
   const { theme, toggle } = useTheme()
@@ -48,15 +37,14 @@ export function Nav() {
 
   return (
     <>
-      <TopStripe />
 
       <header
-        className={`fixed inset-x-0 top-1.5 z-50 border-b transition-colors duration-400 ${
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-400 ${
           scrolled ? 'border-content/10 bg-surface/80 backdrop-blur-xl' : 'border-transparent'
         }`}
       >
         <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-4 sm:px-8">
-          <a href="#top" className="text-xl font-bold tracking-tight" aria-label="Back to top">
+          <a href="#top" className="text-3xl font-extrabold tracking-[-.07em]" aria-label="Back to top">
             {profile.name
               .split(' ')
               .map((w) => w[0])
@@ -83,7 +71,7 @@ export function Nav() {
               href="#contact"
               className="hidden rounded-pill border border-content bg-content px-6 py-2.5 text-[15px] font-semibold text-surface transition-colors duration-300 hover:bg-transparent hover:text-content sm:block"
             >
-              Contact
+              Let’s talk <ArrowUpRight className="inline" size={16} />
             </a>
 
             <button

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jainish-shah.pages.dev/sitemap.xml
+Sitemap: https://portfolio.jainish.workers.dev/sitemap.xml

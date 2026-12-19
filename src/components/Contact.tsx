@@ -20,12 +20,11 @@ export function Contact() {
             </h2>
 
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-content/70 md:text-xl">
-              I'm looking for internships and new-grad engineering roles — mobile, full-stack or
-              applied AI. Also happy to talk about a project you're stuck on.
+              Tell me what you want to build, who will use it and when you need it. A rough idea is enough to start.
             </p>
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <Button href={`mailto:${profile.email}`}>Say hello</Button>
+              <Button href={`mailto:${profile.email}`}>Discuss a project</Button>
               <Button href={profile.resumeUrl} variant="outline" external>
                 Resume
               </Button>

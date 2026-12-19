@@ -8,9 +8,7 @@ export function About() {
         badge="About me"
         title={
           <>
-            I build the thing
-            <br />
-            rather than talk about it.
+            Behind the projects
           </>
         }
       />
