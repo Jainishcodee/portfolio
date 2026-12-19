@@ -1,0 +1,571 @@
+.stage {
+  --base: #e1dafa;
+  --halo: #b2a0ff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(720px, 95svh, 1150px);
+  background: radial-gradient(ellipse 60% 65% at 50% 76%, var(--halo), transparent), var(--base);
+}
+.dark .stage {
+  --base: #191528;
+  --halo: #654ab0;
+}
+.stage:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(#40337455 0.8px, transparent 1px) center/16px 16px;
+  mask-image: linear-gradient(transparent 21%, #000 100%);
+}
+header > div {
+  max-width: none !important;
+  width: 95%;
+  margin: auto;
+}
+.stage h1 {
+  position: absolute;
+  top: max(90px, 11%);
+  left: 4%;
+  width: 92%;
+  display: flex;
+  justify-content: space-between;
+  font:
+    400 min(18.15vw, 31svh)/1.15 Anton,
+    Impact,
+    sans-serif;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+.stage h1 span {
+  display: flex;
+}
+.stage h1 b {
+  font-weight: 400;
+  animation: arrive 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes arrive {
+  from {
+    transform: translateY(65%) rotate(6deg);
+    opacity: 0;
+    clip-path: inset(0 0 90%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.bio,
+.outbound,
+.play,
+.playbar {
+  position: absolute;
+  bottom: 6%;
+  z-index: 3;
+}
+.bio {
+  left: 5%;
+  width: min(26%, 320px);
+}
+.bio .status {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+.bio p:nth-child(2) {
+  font-size: clamp(19px, 1.65vw, 27px);
+  font-weight: 550;
+  line-height: 1.23;
+  letter-spacing: -0.036em;
+  margin: 17px 0 23px;
+  text-wrap: balance;
+}
+.work-link,
+.play,
+.playbar,
+.playbar button,
+.outbound,
+.outbound a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.work-link,
+.play,
+.playbar {
+  border-radius: 50px;
+  font-weight: 600;
+  width: fit-content;
+  padding: 14px 24px;
+  background: var(--content);
+  color: var(--surface);
+  transition: scale 0.25s;
+}
+.work-link:hover,
+.play:hover {
+  scale: 1.06;
+}
+.work-link svg {
+  transition: transform 0.3s;
+}
+.work-link:hover svg {
+  transform: translateY(4px);
+}
+.outbound {
+  right: 5%;
+  gap: 20px;
+  font-weight: 600;
+}
+.outbound a {
+  gap: 3px;
+}
+.outbound a:hover {
+  text-decoration: underline;
+}
+.arcade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --size: min(57vw, 78svh, 860px);
+}
+.console {
+  width: var(--size);
+  height: var(--size);
+  position: absolute;
+  left: 50%;
+  top: 57%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  touch-action: pan-y;
+  cursor: grab;
+  clip-path: inset(8% 0);
+}
+.console:active {
+  cursor: grabbing;
+}
+.console:before {
+  content: '';
+  position: absolute;
+  inset: 16% 8%;
+  background: center/contain no-repeat url('/mac.webp');
+  transform: rotate(-5deg);
+}
+.console:after {
+  content: '';
+  position: absolute;
+  inset: 80% 12% 8%;
+  background: radial-gradient(ellipse closest-side, #38147550, transparent);
+  z-index: -1;
+}
+.ready .console:before,
+.arcade:not(.idle) .console:before {
+  display: none;
+}
+.console canvas {
+  position: relative;
+  width: 100% !important;
+  height: 100% !important;
+}
+.arcade:not(.ready).idle canvas {
+  opacity: 0;
+}
+.arcade:not(.ready):not(.idle) canvas {
+  object-fit: contain;
+}
+.arcade:not(.idle) {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: #161324ed;
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+}
+.arcade:not(.idle) .console {
+  top: 51%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.play,
+.playbar {
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  color: #191526;
+  background: #d8ff57;
+  white-space: nowrap;
+}
+.playbar {
+  padding: 10px 18px;
+  font-size: 14px;
+}
+.drag-hint {
+  position: absolute;
+  top: 59%;
+  left: calc(50% + var(--size) * 0.45);
+  font-size: 14px;
+  font-weight: 600;
+  transform: rotate(9deg);
+}
+.drag-hint svg {
+  position: absolute;
+  right: 60%;
+  top: 95%;
+}
+.ribbon {
+  overflow: hidden;
+  color: #181622;
+  background: #d8ff57;
+  padding: 14px 0;
+  border-block: 1px solid #181622;
+}
+.ribbon div,
+.ribbon span {
+  width: max-content;
+  display: flex;
+  align-items: center;
+}
+.ribbon span {
+  font:
+    400 clamp(23px, 2.25vw, 42px)/1.2 Anton,
+    sans-serif;
+  text-transform: uppercase;
+}
+.ribbon i {
+  font: normal 1em sans-serif;
+  margin: 0 1.6em;
+}
+@media (max-width: 950px) {
+  .stage {
+    height: clamp(690px, 89svh, 850px);
+  }
+  .arcade {
+    --size: min(70vw, 67svh);
+  }
+  .console {
+    top: 51%;
+  }
+  .bio {
+    width: 30%;
+  }
+  .outbound {
+    gap: 8px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 720px) {
+  header > div {
+    width: 100%;
+  }
+  .stage {
+    height: clamp(710px, 94svh, 890px);
+  }
+  .stage h1 {
+    top: 12%;
+    font-size: 18.15vw;
+  }
+  .arcade {
+    --size: min(99vw, 61svh, 500px);
+  }
+  .console {
+    top: 44%;
+  }
+  .drag-hint {
+    top: 67%;
+    left: 66%;
+    font-size: 12px;
+  }
+  .drag-hint svg {
+    width: 44px;
+    top: -50%;
+    right: 110%;
+    transform: scaleY(-1);
+  }
+  .bio {
+    width: 90%;
+    text-align: center;
+    bottom: 12%;
+  }
+  .bio .status {
+    justify-content: center;
+    font-size: 10px;
+  }
+  .bio p:nth-child(2) {
+    margin: 10px auto 0;
+    max-width: 360px;
+  }
+  .bio .work-link,
+  .play {
+    position: absolute;
+    left: 50%;
+    bottom: 4%;
+    font-size: 14px;
+    padding: 12px 15px;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .bio .work-link {
+    top: calc(100% + 18px);
+    bottom: auto;
+    transform: translateX(calc(-100% - 5px));
+  }
+  .play {
+    transform: translateX(5px);
+    bottom: calc(12% - 18px - 45px);
+  }
+  .playbar {
+    font-size: 12px;
+  }
+  .outbound {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .bio .work-link,
+  .play {
+    padding: 12px 9px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage h1 b,
+  .animate-marquee {
+    animation: none;
+  }
+}
+.cinema {
+  background: #121116;
+  color: #faf9f3;
+  padding: 48px 6vw;
+  scroll-margin-top: -35px;
+}
+.cinema-top,
+.cinema-top button,
+.showcase,
+.caption,
+.cinema-links,
+.cinema-links a,
+.cinema-links button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cinema-top h2 {
+  font:
+    400 clamp(34px, 5vw, 85px)/1.2 Anton,
+    sans-serif;
+  text-transform: uppercase;
+}
+.cinema-top button,
+.cinema-links button,
+.cinema-links a,
+.step {
+  border: 1px solid #fff6;
+  border-radius: 50px;
+  padding: 12px 20px;
+  font-weight: 550;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.cinema button:hover:not(.frame button),
+.cinema a:hover {
+  color: #181620;
+  background: #e1dafa;
+}
+.showcase {
+  margin: 32px 0;
+}
+.step {
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.frame {
+  position: relative;
+  width: min(62vw, 83svh, 1000px);
+  aspect-ratio: 1.6;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.frame button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.frame button:active {
+  cursor: grabbing;
+}
+.frame button:focus-visible {
+  outline-offset: -4px;
+}
+.frame .preview {
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
+}
+.frame .preview img {
+  max-height: 93%;
+  object-fit: contain;
+  width: auto;
+  max-width: 90%;
+}
+.frame .olympia-2k26 img:first-child {
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+}
+.frame .olympia-2k26 img:last-child {
+  width: 40%;
+}
+.frame .treasure-hunt img {
+  width: 26%;
+}
+.caption {
+  border-top: 1px solid #fff3;
+  padding-top: 25px;
+  justify-content: flex-start;
+  gap: 32px;
+}
+.caption > span {
+  font: 14px monospace;
+  color: #d8ff57;
+  white-space: nowrap;
+}
+.caption h3 {
+  font-weight: 600;
+  font-size: clamp(24px, 2.4vw, 38px);
+  letter-spacing: -0.04em;
+}
+.caption p {
+  opacity: 0.72;
+}
+.cinema-links {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.cinema-links a {
+  color: #17141d;
+  background: #d8ff57;
+}
+@media (max-width: 850px) {
+  .cinema {
+    padding: 40px 5vw;
+  }
+  .cinema-top button,
+  .cinema-links button,
+  .cinema-links a {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .showcase {
+    flex-wrap: wrap;
+    margin: 22px 0 16px;
+  }
+  .frame {
+    width: 100%;
+    order: -1;
+  }
+  .step {
+    width: 45px;
+    height: 45px;
+  }
+  .caption {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 14px;
+    position: relative;
+  }
+  .caption > span {
+    position: absolute;
+    bottom: calc(100% + 31px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .caption > div {
+    width: 100%;
+  }
+  .cinema-links {
+    justify-content: start;
+  }
+  .cinema-top {
+    flex-wrap: wrap;
+  }
+}
+body:has(.arcade:not(.idle)) header {
+  visibility: hidden;
+}
+.arcade:not(.idle) .console:after {
+  display: none;
+}
+@media (max-height: 650px) {
+  .arcade:not(.idle) .console {
+    width: min(92vw, 95svh);
+    height: min(92vw, 95svh);
+  }
+}
+body:has(.arcade:not(.idle)) {
+  overflow: hidden;
+}
+.arcade:not(.idle).ready .console {
+  clip-path: none;
+  top: 50%;
+}
+@media (min-width: 851px) and (max-height: 850px) {
+  .cinema {
+    padding-block: 26px;
+  }
+  .showcase {
+    margin: 20px 0;
+  }
+  .caption {
+    padding-top: 14px;
+  }
+  .frame {
+    width: min(61vw, 74svh);
+  }
+}
+@media (min-width: 500px) and (max-width: 720px) {
+  .stage h1 {
+    top: 80px;
+  }
+  .console {
+    top: 46%;
+  }
+  .drag-hint {
+    left: 81%;
+    top: 60%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  header nav a {
+    position: relative;
+  }
+  header nav a:after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 2px;
+    background: currentColor;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.28s;
+  }
+  header nav a:hover:after {
+    transform: scaleX(1);
+  }
+  .caption > div:first-of-type {
+    animation: rise 0.46s ease-out backwards;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}

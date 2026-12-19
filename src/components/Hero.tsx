@@ -1,57 +1,66 @@
-import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react'
+import '@fontsource/anton/latin-400.css'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react'
+import { useRef } from 'react'
 import { profile, socials } from '../data/site'
-import { GithubIcon, LinkedinIcon, MailIcon } from './primitives'
+import { Arcade } from './Arcade'
+import './hero.css'
 
 export function Hero() {
+  const hero = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] })
+  const reduced = useReducedMotion()
+  const shift = useTransform(scrollYProgress, [0, 1], ['0%', '-44%'])
+  const back = useTransform(scrollYProgress, [0, 1], ['0%', '44%'])
   return (
-    <section id="top" className="intro wrap-site">
-      <div>
-        <p className="status">
-          <span />
-          Available for projects
-        </p>
-        <h1>
-          {profile.name}
-          <span>.</span>
+    <>
+      <section id="top" className="stage" ref={hero}>
+        <h1 aria-label={profile.name}>
+          {profile.name.split(' ').map((part, i) => (
+            <motion.span key={part} style={{ x: reduced ? 0 : i ? back : shift }} aria-hidden>
+              {part.split('').map((char, n) => (
+                <b key={n} style={{ animationDelay: (n + i * 7) * 0.045 + 's' }}>
+                  {char}
+                </b>
+              ))}
+            </motion.span>
+          ))}
         </h1>
-        <p className="pitch">
-          I’m a software engineer building <strong>web platforms, mobile apps</strong> and{' '}
-          <strong>AI tools</strong> for businesses.
-        </p>
-        <div className="actions">
-          <a href="#projects">
-            View projects <ArrowDown size={18} />
-          </a>
-          <a href="#contact">
-            Start a project <ArrowUpRight size={18} />
+        <Arcade />
+        <div className="bio">
+          <p className="status">
+            <span />
+            Available for projects
+          </p>
+          <p>Software engineer building web experiences, mobile apps and AI tools.</p>
+          <a className="work-link" href="#projects">
+            Explore work <ArrowDown size={19} />
           </a>
         </div>
-        <div className="connections">
-          {[GithubIcon, LinkedinIcon, MailIcon].map((Icon, i) => (
-            <a key={i} href={socials[i].href} aria-label={socials[i].label}>
-              <Icon />
+        <div className="outbound">
+          {socials.slice(0, 2).map((s) => (
+            <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
+              {s.label} <ArrowUpRight size={17} />
             </a>
           ))}
-          <span>
-            <MapPin size={15} /> Gujarat, India
-          </span>
+        </div>
+      </section>
+      <div className="ribbon" aria-hidden>
+        <div className="animate-marquee">
+          {[0, 1].map((i) => (
+            <div key={i}>
+              {['Web development', 'Mobile apps', 'Applied AI', 'Data analytics', 'UI design'].map(
+                (t) => (
+                  <span key={t}>
+                    {t}
+                    <i>✳</i>
+                  </span>
+                ),
+              )}
+            </div>
+          ))}
         </div>
       </div>
-      <div className="illustration" aria-hidden>
-        <img src="/mac.webp" width="1150" height="1000" alt="" fetchPriority="high" />
-        <svg
-          viewBox="0 0 500 430"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3"
-          strokeLinejoin="round"
-        >
-          <path d="M65 71l3 26 23 11-26 3-11 24-3-27-23-10 26-4z" fill="#e2f876" />
-          <path d="M446 227l6 20 21 6-21 6-6 20-6-20-20-6 20-6z" fill="#ffaccd" />
-          <path d="M74 238l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="currentColor" />
-          <path strokeLinecap="round" strokeWidth="5" d="M400 80l12-23m3 37 24-15m-18 33 24-1" />
-        </svg>
-      </div>
-    </section>
+    </>
   )
 }
